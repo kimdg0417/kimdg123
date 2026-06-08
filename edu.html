@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education Services | Robotics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --primary-blue: #2563EB;
+      --primary-cyan: #0891B2;
+    }
+    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="font-orbitron font-black text-xl tracking-tighter flex items-center gap-2">
+        <span class="text-primary-blue">ROBO</span><span class="text-gray-900">.ENG</span>
+      </a>
+      <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-gray-500">
+        <a href="index.html" class="hover:text-primary-blue transition-colors">Home</a>
+        <a href="edu.html" data-i18n="nav_edu" class="text-primary-blue">Education</a>
+        <a href="as.html" data-i18n="nav_as" class="hover:text-primary-blue transition-colors">A/S Support</a>
+        <a href="board.html" data-i18n="nav_board" class="hover:text-primary-blue transition-colors">Board</a>
+      </div>
+      <select onchange="setLang(this.value)" class="lang-select bg-gray-50 border border-gray-200 text-gray-900 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none">
+        <option value="ko">KO</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="zh">ZH</option>
+      </select>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto text-center">
+      <h1 data-i18n="edu_title" class="font-orbitron font-black text-4xl md:text-6xl mb-6 text-gray-900">교육 서비스</h1>
+      <p data-i18n="edu_subtitle" class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto">전문가용 산업 로봇 교육 과정</p>
+    </div>
+  </section>
+
+  <!-- Course Cards -->
+  <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div class="glass-card p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-300 border-2 border-transparent hover:border-primary-blue/20">
+        <div class="bg-primary-blue/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+          <i data-lucide="book-open" class="text-primary-blue w-8 h-8"></i>
+        </div>
+        <h3 data-i18n="edu1_title" class="font-bold text-2xl mb-4">기초 교육</h3>
+        <p data-i18n="edu1_desc" class="text-gray-600 mb-8 leading-relaxed">로봇 시스템의 이해 및 조작 기초</p>
+        <button onclick="alert('신청 페이지로 이동합니다.')" data-i18n="edu_apply" class="w-full py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-primary-blue transition-colors">신청하기</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-card p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-300 border-2 border-transparent hover:border-primary-cyan/20">
+        <div class="bg-primary-cyan/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+          <i data-lucide="code" class="text-primary-cyan w-8 h-8"></i>
+        </div>
+        <h3 data-i18n="edu2_title" class="font-bold text-2xl mb-4">프로그래밍 교육</h3>
+        <p data-i18n="edu2_desc" class="text-gray-600 mb-8 leading-relaxed">ROS2 기반 지능형 제어 알고리즘 실습</p>
+        <button onclick="alert('신청 페이지로 이동합니다.')" data-i18n="edu_apply" class="w-full py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-primary-cyan transition-colors">신청하기</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-card p-8 rounded-3xl shadow-xl hover:-translate-y-2 transition-all duration-300 border-2 border-transparent hover:border-primary-blue/20">
+        <div class="bg-primary-blue/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+          <i data-lucide="settings" class="text-primary-blue w-8 h-8"></i>
+        </div>
+        <h3 data-i18n="edu3_title" class="font-bold text-2xl mb-4">유지보수 교육</h3>
+        <p data-i18n="edu3_desc" class="text-gray-600 mb-8 leading-relaxed">하드웨어 정비 및 안전 점검 심화</p>
+        <button onclick="alert('신청 페이지로 이동합니다.')" data-i18n="edu_apply" class="w-full py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-primary-blue transition-colors">신청하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Section -->
+  <section class="py-20 px-6 bg-gray-50 overflow-x-auto">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center gap-4 mb-10">
+        <div class="h-8 w-2 bg-primary-blue rounded-full"></div>
+        <h2 class="font-orbitron font-bold text-2xl">SCHEDULE</h2>
+      </div>
+      <table class="w-full border-collapse bg-white rounded-2xl overflow-hidden shadow-lg">
+        <thead>
+          <tr class="bg-gray-900 text-white text-left">
+            <th data-i18n="edu_table_date" class="p-6">일정</th>
+            <th data-i18n="edu_table_course" class="p-6">과정</th>
+            <th data-i18n="edu_table_status" class="p-6">상태</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700">
+          <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+            <td data-i18n="edu1_date" class="p-6 font-bold">2026.07.10</td>
+            <td data-i18n="edu1_title" class="p-6">기초 교육</td>
+            <td class="p-6"><span data-i18n="edu_status_ready" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase">접수중</span></td>
+          </tr>
+          <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+            <td data-i18n="edu2_date" class="p-6 font-bold">2026.07.15</td>
+            <td data-i18n="edu2_title" class="p-6">프로그래밍 교육</td>
+            <td class="p-6"><span data-i18n="edu_status_ready" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase">접수중</span></td>
+          </tr>
+          <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+            <td data-i18n="edu3_date" class="p-6 font-bold">2026.07.22</td>
+            <td data-i18n="edu3_title" class="p-6">유지보수 교육</td>
+            <td class="p-6"><span data-i18n="edu_status_ready" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase">접수중</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 text-center text-gray-400 text-sm border-t border-gray-100">
+    <p>© 2026 Robotics Engineering Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    lucide.createIcons();
+    // Inherit the language logic from index.html (already in lang.js)
+  </script>
+</body>
+</html>

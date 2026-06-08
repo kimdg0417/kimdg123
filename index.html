@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotics Software Engineer Portfolio</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="lang.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: "#F9FAFB",
+            surface: "#FFFFFF",
+            primary: {
+              blue: "#2563EB",
+              cyan: "#0891B2",
+            }
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --foreground-rgb: 31, 41, 55;
+      --background-start-rgb: 249, 250, 251;
+      --background-end-rgb: 255, 255, 255;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      color: rgb(var(--foreground-rgb));
+      background: var(--background-start-rgb);
+      font-family: sans-serif;
+    }
+
+    .glass-card {
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    }
+    
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .animate-hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .animate-visible { opacity: 1; transform: translateY(0); }
+    
+    @keyframes peekLeft {
+      0%, 70%, 100% { transform: translateX(-100%); }
+      10%, 40% { transform: translateX(0); }
+    }
+    @keyframes peekRight {
+      0%, 80%, 100% { transform: translateX(100%); }
+      20%, 50% { transform: translateX(0); }
+    }
+    .animate-peek-l { animation: peekLeft 10s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 1s; }
+    .animate-peek-r { animation: peekRight 12s cubic-bezier(0.34, 1.56, 0.64, 1) infinite 2s; }
+
+    /* New Premium Effects */
+    @keyframes scan {
+      0% { top: -10%; }
+      100% { top: 110%; }
+    }
+    .scanner-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #2563EB, transparent);
+      box-shadow: 0 0 15px #2563EB;
+      animation: scan 4s linear infinite;
+      z-index: 5;
+    }
+    .btn-premium {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-premium::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+      transform: scale(0);
+      transition: transform 0.6s ease-out;
+    }
+    .btn-premium:hover::after {
+      transform: scale(1);
+    }
+    
+    /* Project Image Enhancements */
+    .project-img-container {
+      background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .project-img {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: zoom-in;
+    }
+    .project-img:hover {
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden bg-[#F9FAFB] text-gray-900">
+
+  <!-- Background Effects -->
+  <div class="fixed inset-0 z-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+  <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-blue/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-primary-cyan/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 glass-card border-b-0 py-4 px-6 md:px-12 flex justify-between items-center transition-all bg-white/80">
+    <div class="flex items-center gap-3">
+      <img src="logo.png" alt="ROBO.ENG Logo" class="h-8 w-8 object-contain rounded-md drop-shadow-sm" />
+      <h1 class="font-orbitron text-xl font-bold tracking-wider text-primary-blue">ROBO.ENG</h1>
+    </div>
+    <div class="flex items-center gap-6">
+      <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-medium text-gray-600">
+        <a href="#about" data-i18n="nav_about" class="hover:text-primary-blue transition-colors">소개</a>
+        <a href="#skills" data-i18n="nav_skills" class="hover:text-primary-blue transition-colors">스킬</a>
+        <a href="#applications" data-i18n="nav_applications" class="hover:text-primary-blue transition-colors">응용 분야</a>
+        <a href="#performance" data-i18n="nav_perf" class="hover:text-primary-blue transition-colors">실적</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-primary-blue transition-colors">프로젝트</a>
+        <a href="#news" data-i18n="news_title" class="hover:text-primary-blue transition-colors">MEDIA</a>
+        <a href="edu.html" data-i18n="nav_edu" class="hover:text-primary-blue transition-colors">교육서비스</a>
+        <a href="as.html" data-i18n="nav_as" class="hover:text-primary-blue transition-colors">A/S문의</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-primary-blue transition-colors">연락처</a>
+        <a href="board.html" data-i18n="nav_board" class="hover:text-primary-blue transition-colors">게시판</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <select onchange="setLang(this.value)" class="lang-select bg-gray-50 border border-gray-200 rounded-md py-1 px-2 text-sm font-bold text-gray-600 outline-none hover:border-primary-blue transition-colors">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+        </select>
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden text-gray-600 hover:text-primary-blue transition-colors">
+          <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 flex flex-col p-6 gap-4 shadow-xl animate-in slide-in-from-top duration-300">
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav_about" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">소개</a>
+      <a href="#skills" onclick="toggleMobileMenu()" data-i18n="nav_skills" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">스킬</a>
+      <a href="#applications" onclick="toggleMobileMenu()" data-i18n="nav_applications" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">응용 분야</a>
+      <a href="#performance" onclick="toggleMobileMenu()" data-i18n="nav_perf" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">실적</a>
+      <a href="#projects" onclick="toggleMobileMenu()" data-i18n="nav_projects" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">프로젝트</a>
+      <a href="#news" onclick="toggleMobileMenu()" data-i18n="news_title" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">MEDIA</a>
+      <a href="edu.html" onclick="toggleMobileMenu()" data-i18n="nav_edu" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">교육서비스</a>
+      <a href="as.html" onclick="toggleMobileMenu()" data-i18n="nav_as" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">A/S문의</a>
+      <a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav_contact" class="text-gray-700 font-bold hover:text-primary-blue border-b border-gray-50 pb-2">연락처</a>
+      <a href="board.html" data-i18n="nav_board" class="text-primary-blue font-bold">게시판</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative z-10 min-h-screen flex flex-col items-center justify-center pt-20 px-6 text-center overflow-hidden">
+    
+    <!-- Cute Peeking Robots -->
+    <div class="absolute left-0 top-[25%] md:top-[30%] animate-peek-l z-20">
+      <div class="bg-white border-y-2 border-r-2 border-primary-cyan drop-shadow-md p-3 md:p-4 rounded-r-3xl flex items-center justify-center gap-2">
+        <i data-lucide="bot" class="w-10 h-10 md:w-14 md:h-14 text-primary-cyan fill-primary-cyan/20"></i>
+      </div>
+    </div>
+    <div class="absolute right-0 top-[65%] md:top-[60%] animate-peek-r z-20">
+      <div class="bg-white border-y-2 border-l-2 border-primary-blue drop-shadow-md p-3 md:p-4 rounded-l-3xl flex items-center justify-center gap-2">
+        <i data-lucide="bot" class="w-10 h-10 md:w-14 md:h-14 text-primary-blue fill-primary-blue/20"></i>
+      </div>
+    </div>
+
+    <!-- Faint Background Logo -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+      <div class="relative w-[300px] h-[300px] md:w-[600px] md:h-[600px] overflow-hidden opacity-[0.15]">
+        <div class="scanner-line"></div>
+        <img src="logo.png" alt="Background Symbol" class="w-full h-full object-contain" />
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-6 relative z-10">
+      <div data-i18n="hero_badge" class="inline-block px-4 py-1.5 rounded-full border border-primary-blue/30 bg-primary-blue/10 text-primary-blue text-sm font-medium tracking-wider mb-4 animate-pulse">
+        ROBOTICS SOFTWARE ENGINEER
+      </div>
+      <h1 class="font-orbitron text-5xl md:text-7xl font-bold leading-tight mb-4 tracking-tighter text-gray-900">
+        <span data-i18n="hero_title1">ENGINEERING</span> <br class="md:hidden" />
+        <span data-i18n="hero_title2" class="text-transparent bg-clip-text bg-gradient-to-r from-primary-blue to-primary-cyan">BEYOND GRAVITY</span>
+      </h1>
+      <p data-i18n="hero_desc" class="text-lg md:text-xl text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
+        ROS, AI, Embedded 기술 기반의 자율 시스템을 개발하는 혁신적인 로봇 엔지니어 김동건입니다.
+      </p>
+
+      <div class="pt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
+        <a href="#projects" data-i18n="explore_btn" class="btn-premium px-8 py-3.5 rounded-full font-bold bg-gray-900 text-white hover:bg-primary-cyan hover:text-white transition-all duration-300 text-center shadow-md shadow-gray-900/10">
+          프로젝트 확인하기
+        </a>
+        <a href="board.html" data-i18n="board_btn" class="btn-premium px-8 py-3.5 rounded-full font-bold bg-primary-blue/10 text-primary-blue border border-primary-blue/30 hover:bg-primary-blue hover:text-white transition-all duration-300 text-center">
+          커뮤니티 게시판
+        </a>
+      </div>
+    </div>
+
+    <a href="#about" class="absolute bottom-10 animate-bounce text-gray-400 hover:text-primary-blue transition-colors">
+      <i data-lucide="chevron-down" class="w-[32px] h-[32px]"></i>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative z-10 py-24 px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row gap-16 items-center">
+      <div class="md:w-1/2 space-y-6 animate-hidden">
+        <h2 data-i18n="about_title" class="font-orbitron text-3xl md:text-5xl font-bold text-gray-900">ABOUT ME</h2>
+        <div class="w-20 h-1 bg-primary-blue shadow-sm"></div>
+        <p data-i18n="about_p1" class="text-gray-600 leading-relaxed font-light text-lg">
+          저는 로봇의 인지와 판단, 그리고 제어의 끝없는 가능성을 탐구합니다...
+        </p>
+        <p data-i18n="about_p2" class="text-gray-600 leading-relaxed font-light text-lg">
+          기계적인 움직임에 인텔리전스를 부여하여, 어제 불가능했던 것을 오늘 현실로 만들어내는 것이 저의 목표입니다.
+        </p>
+      </div>
+      <div class="md:w-1/2 relative animate-hidden" style="transition-delay: 200ms;">
+        <div class="aspect-square max-w-md mx-auto glass-card rounded-2xl p-2 relative group overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-tr from-primary-cyan/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10 rounded-2xl pointer-events-none"></div>
+          <div class="w-full h-full rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
+            <img src="profile.png" alt="Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="relative z-10 py-24 px-6 bg-white border-y border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-hidden">
+        <h2 data-i18n="skills_title" class="font-orbitron text-3xl md:text-5xl font-bold inline-block relative text-gray-900">
+          TECHNICAL ARSENAL
+          <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-primary-cyan shadow-sm"></span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Skill Card 1 -->
+        <div class="glass-card rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 group bg-gray-50/50 animate-hidden" style="transition-delay: 100ms;">
+          <i data-lucide="bot" class="text-primary-blue mb-6 border border-primary-blue/20 p-3 rounded-lg w-14 h-14 bg-primary-blue/5 group-hover:bg-primary-blue/10 transition-colors"></i>
+          <h3 data-i18n="skill1_title" class="font-orbitron text-xl font-bold mb-4 text-gray-900">ROS / ROS2</h3>
+          <ul class="text-gray-600 space-y-2 text-sm">
+            <li data-i18n="skill1_1">• Navigation Stack (Nav2)</li>
+            <li data-i18n="skill1_2">• Sensor Fusion & Calibration</li>
+            <li data-i18n="skill1_3">• Custom Node / Plugin Dev</li>
+            <li data-i18n="skill1_4">• URDF, Gazebo Simulation</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 2 -->
+        <div class="glass-card rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 group bg-gray-50/50 animate-hidden" style="transition-delay: 200ms;">
+          <i data-lucide="brain-circuit" class="text-primary-cyan mb-6 border border-primary-cyan/20 p-3 rounded-lg w-14 h-14 bg-primary-cyan/5 group-hover:bg-primary-cyan/10 transition-colors"></i>
+          <h3 data-i18n="skill2_title" class="font-orbitron text-xl font-bold mb-4 text-gray-900">AI / CV / SLAM</h3>
+          <ul class="text-gray-600 space-y-2 text-sm">
+            <li data-i18n="skill2_1">• LiDAR & Visual SLAM</li>
+            <li data-i18n="skill2_2">• Deep Learning in Robotics</li>
+            <li data-i18n="skill2_3">• OpenCV, PCL</li>
+            <li data-i18n="skill2_4">• Object Detection & Tracking</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 3 -->
+        <div class="glass-card rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 group bg-gray-50/50 animate-hidden" style="transition-delay: 300ms;">
+          <i data-lucide="code" class="text-primary-blue mb-6 border border-primary-blue/20 p-3 rounded-lg w-14 h-14 bg-primary-blue/5 group-hover:bg-primary-blue/10 transition-colors"></i>
+          <h3 data-i18n="skill3_title" class="font-orbitron text-xl font-bold mb-4 text-gray-900">Software Eng.</h3>
+          <ul class="text-gray-600 space-y-2 text-sm">
+            <li data-i18n="skill3_1">• Modern C++ / Python</li>
+            <li data-i18n="skill3_2">• Multi-threading / IPC</li>
+            <li data-i18n="skill3_3">• CI/CD & Docker</li>
+            <li data-i18n="skill3_4">• System Architecture Design</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 4 -->
+        <div class="glass-card rounded-xl p-8 hover:-translate-y-2 transition-transform duration-300 group bg-gray-50/50 animate-hidden" style="transition-delay: 400ms;">
+          <i data-lucide="cpu" class="text-primary-cyan mb-6 border border-primary-cyan/20 p-3 rounded-lg w-14 h-14 bg-primary-cyan/5 group-hover:bg-primary-cyan/10 transition-colors"></i>
+          <h3 data-i18n="skill4_title" class="font-orbitron text-xl font-bold mb-4 text-gray-900">Embedded</h3>
+          <ul class="text-gray-600 space-y-2 text-sm">
+            <li data-i18n="skill4_1">• RTOS (FreeRTOS)</li>
+            <li data-i18n="skill4_2">• Microcontrollers (STM32)</li>
+            <li data-i18n="skill4_3">• CAN, SPI, I2C 통신</li>
+            <li data-i18n="skill4_4">• Motor Control (PID)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications Section -->
+  <section id="applications" class="relative z-10 py-24 px-6 max-w-6xl mx-auto">
+    <!-- Hero Block -->
+    <div class="bg-gray-900 rounded-3xl p-10 md:p-16 mb-12 shadow-2xl relative overflow-hidden flex flex-col justify-center min-h-[300px] animate-hidden">
+      <!-- Dark overlay abstract circuit background -->
+      <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent"></div>
+      
+      <div class="relative z-10 max-w-2xl">
+        <h2 data-i18n="app_title" class="font-orbitron font-bold text-4xl md:text-5xl text-white mb-6">Application Areas</h2>
+        <p data-i18n="app_desc" class="text-gray-300 text-lg leading-relaxed">제가 가진 로보틱스 소프트웨어 및 인공지능 기술은 복잡한 환경에 적용되어 자동화의 한계를 돌파하고 각 산업의 생산성과 효율성을 극대화합니다.</p>
+        <div class="mt-8">
+           <a href="#projects" class="inline-flex items-center gap-2 border border-white/40 text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-white hover:text-gray-900 transition-colors">
+             <span data-i18n="app_target">응용분야</span> 전체보기 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+           </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- App 1 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm">
+        <span data-i18n="app1_sub" class="text-sm font-medium text-gray-400 mb-2 block">자율주행 물류</span>
+        <h3 data-i18n="app1_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Autonomous Logistics</h3>
+        <p data-i18n="app1_desc" class="text-gray-600 text-sm leading-relaxed">스마트 창고 및 실내 물류 환경에서 ROS Navigation 기반의 무인 운반 로봇(AGV/AMR)을 제어하고 최적의 경로를 생성합니다.</p>
+      </div>
+      <!-- App 2 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm" style="transition-delay: 100ms;">
+        <span data-i18n="app2_sub" class="text-sm font-medium text-gray-400 mb-2 block">스마트 제조 및 빈피킹</span>
+        <h3 data-i18n="app2_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Smart Manufacturing</h3>
+        <p data-i18n="app2_desc" class="text-gray-600 text-sm leading-relaxed">공장 자동화 라인에서 3D 비전과 결합된 6자유도 로봇 팔을 활용하여, 비정형 환경에서도 정확한 조작과 부품 이송을 수행합니다.</p>
+      </div>
+      <!-- App 3 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm" style="transition-delay: 200ms;">
+        <span data-i18n="app3_sub" class="text-sm font-medium text-gray-400 mb-2 block">로봇 비전 및 검사</span>
+        <h3 data-i18n="app3_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Computer Vision</h3>
+        <p data-i18n="app3_desc" class="text-gray-600 text-sm leading-relaxed">딥러닝과 객체 인식 기술을 접목하여 조립 불량 탐지, 장애물 인식 및 동적 물체 회피 등 로봇의 시각적 인지 능력을 고도화합니다.</p>
+      </div>
+      <!-- App 4 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm">
+        <span data-i18n="app4_sub" class="text-sm font-medium text-gray-400 mb-2 block">시뮬레이션 및 디지털 트윈</span>
+        <h3 data-i18n="app4_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Digital Twin</h3>
+        <p data-i18n="app4_desc" class="text-gray-600 text-sm leading-relaxed">Gazebo 기반의 가상 환경을 구축하여 현실 도입 전에 로봇 시스템을 테스트하고 알고리즘을 안전하게 검증합니다.</p>
+      </div>
+      <!-- App 5 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm" style="transition-delay: 100ms;">
+        <span data-i18n="app5_sub" class="text-sm font-medium text-gray-400 mb-2 block">지능형 서비스 로봇</span>
+        <h3 data-i18n="app5_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Service Robotics</h3>
+        <p data-i18n="app5_desc" class="text-gray-600 text-sm leading-relaxed">음식점, 병원, 호텔 등 인간과 상호작용이 필요한 서비스 공간에서 보행자와 동적 장애물을 유연하게 회피합니다.</p>
+      </div>
+      <!-- App 6 -->
+      <div class="bg-white rounded-2xl border border-gray-100 p-8 hover:-translate-y-1 transition-all group animate-hidden hover:shadow-xl shadow-sm" style="transition-delay: 200ms;">
+        <span data-i18n="app6_sub" class="text-sm font-medium text-gray-400 mb-2 block">임베디드 제어 시스템</span>
+        <h3 data-i18n="app6_title" class="font-orbitron font-bold text-2xl text-gray-900 mb-4 group-hover:text-primary-blue transition-colors">Embedded Control</h3>
+        <p data-i18n="app6_desc" class="text-gray-600 text-sm leading-relaxed">마이크로컨트롤러 기반의 실시간 운영체제 환경에서 지연 없는 모터 제어를 수행하여 빈틈없는 제어 루프를 구성합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance Section -->
+  <section id="performance" class="relative z-10 py-24 px-6 bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-hidden">
+        <h2 data-i18n="perf_title" class="font-orbitron text-3xl md:text-5xl font-bold inline-block relative text-gray-900">
+          PERFORMANCE METRICS
+          <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-primary-blue shadow-sm"></span>
+        </h2>
+        <p data-i18n="perf_desc" class="mt-8 text-gray-600">제가 개발 및 최적화한 로봇 시스템의 핵심 성능 개선 지표입니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Chart 1 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all animate-hidden">
+          <h3 data-i18n="perf_chart1_title" class="font-orbitron font-bold text-lg text-gray-800 mb-6 text-center">연간 자율주행 무사고 주행거리 (km)</h3>
+          <div class="relative h-64 w-full"><canvas id="distanceChart"></canvas></div>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="bg-gray-50 border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-lg transition-all animate-hidden" style="transition-delay: 200ms;">
+          <h3 data-i18n="perf_chart2_title" class="font-orbitron font-bold text-lg text-gray-800 mb-6 text-center">비전 알고리즘 처리 지연시간 개선 (ms)</h3>
+          <div class="relative h-64 w-full"><canvas id="latencyChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="relative z-10 py-24 px-6 max-w-6xl mx-auto">
+    <h2 data-i18n="proj_title" class="font-orbitron text-3xl md:text-5xl font-bold mb-16 text-center text-gray-900 animate-hidden">ROBOTICS PROJECTS</h2>
+
+    <div class="space-y-24">
+      <!-- Project 1 -->
+      <div class="flex flex-col lg:flex-row gap-10 items-center animate-hidden">
+        <div onclick="zoomImage('Delivery.png')" class="lg:w-7/12 glass-card rounded-2xl p-2 relative group overflow-hidden h-[300px] md:h-[400px] w-full project-img-container shadow-inner">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 p-2 rounded-full shadow-lg">
+            <i data-lucide="maximize-2" class="w-5 h-5 text-gray-700"></i>
+          </div>
+          <img
+            src="Delivery.png"
+            alt="Autonomous Mobile Robot"
+            class="absolute inset-0 w-full h-full object-contain p-4 rounded-xl project-img"
+          />
+        </div>
+        <div class="lg:w-5/12 space-y-6">
+          <h3 data-i18n="proj1_name" class="font-orbitron text-2xl font-bold text-primary-blue">Autonomous Delivery AMR</h3>
+          <div class="flex items-center gap-3">
+            <span data-i18n="proj1_category" class="px-2 py-0.5 bg-primary-blue/10 text-primary-blue text-[10px] font-bold rounded uppercase tracking-wider">运送解决方案</span>
+            <span data-i18n="proj1_price" class="text-sm font-bold text-gray-900">₩ 15,000,000</span>
+          </div>
+          <p data-i18n="proj1_desc" class="text-gray-600 text-sm md:text-base leading-relaxed">
+            복잡한 실내 환경에서 동적 장애물을 회피하며 목적지까지 안전하게 주행하는 자율 이동 로봇 파이프라인 개발...
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">ROS</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">C++</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">NavStack</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">Cartographer</span>
+          </div>
+          <button onclick="openProjectModal('proj1')" class="group/btn flex items-center gap-2 text-sm font-bold text-primary-blue border-b-2 border-primary-blue pb-1 hover:text-primary-cyan hover:border-primary-cyan transition-all">
+            <span data-i18n="board_view_details">상세 보기</span> 
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="flex flex-col lg:flex-row-reverse gap-10 items-center animate-hidden">
+        <div onclick="zoomImage('arms.png')" class="lg:w-7/12 glass-card rounded-2xl p-2 relative group overflow-hidden h-[300px] md:h-[400px] w-full project-img-container shadow-inner">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent z-10 rounded-xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="absolute top-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 p-2 rounded-full shadow-lg">
+            <i data-lucide="maximize-2" class="w-5 h-5 text-gray-700"></i>
+          </div>
+          <img
+            src="arms.png"
+            alt="Robot Arm Manipulation"
+            class="absolute inset-0 w-full h-full object-contain p-4 rounded-xl project-img"
+          />
+        </div>
+        <div class="lg:w-5/12 space-y-6">
+          <h3 data-i18n="proj2_name" class="font-orbitron text-2xl font-bold text-primary-cyan">6-DoF Robotic Arm Manipulation</h3>
+          <div class="flex items-center gap-3">
+            <span data-i18n="proj2_category" class="px-2 py-0.5 bg-primary-cyan/10 text-primary-cyan text-[10px] font-bold rounded uppercase tracking-wider">制造自动化</span>
+            <span data-i18n="proj2_price" class="text-sm font-bold text-gray-900">₩ 28,000,000</span>
+          </div>
+          <p data-i18n="proj2_desc" class="text-gray-600 text-sm md:text-base leading-relaxed">
+            컴퓨터 비전을 활용한 6자유도 로봇 팔 정밀 조작 시스템...
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">ROS2</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">Python</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">MoveIt2</span>
+            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 shadow-sm">OpenCV</span>
+          </div>
+          <button onclick="openProjectModal('proj2')" class="group/btn flex items-center gap-2 text-sm font-bold text-primary-cyan border-b-2 border-primary-cyan pb-1 hover:text-primary-blue hover:border-primary-blue transition-all">
+            <span data-i18n="board_view_details">상세 보기</span> 
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automation Solution Process Section -->
+  <section class="relative z-10 py-24 px-6 bg-primary-blue/5 overflow-hidden border-t border-gray-200">
+    <!-- Abstract Background Decor -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary-blue/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-primary-cyan/10 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2"></div>
+
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-20 animate-hidden">
+        <h3 data-i18n="process_title" class="text-primary-blue font-bold tracking-[.3em] text-sm uppercase mb-3">AUTOMATION PROCESS</h3>
+        <h2 data-i18n="process_subtitle" class="font-orbitron text-2xl md:text-4xl font-bold text-gray-900">로봇 자동화 솔루션 수행 과정</h2>
+      </div>
+
+      <!-- Zigzag Steps Grid -->
+      <div class="relative">
+        <div class="grid grid-cols-1 md:grid-cols-7 gap-4 relative z-10">
+          <!-- Step 1 -->
+          <div class="flex flex-col items-center group animate-hidden" style="transition-delay: 100ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-blue shadow-lg group-hover:bg-primary-blue group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-blue group-hover:text-white font-bold text-lg">01</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step1_name" class="font-bold text-gray-900 mb-1">사양 협의</h4>
+              <p data-i18n="step1_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">고객 요구사항 분석</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col items-center group animate-hidden md:mt-12" style="transition-delay: 200ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-cyan shadow-lg group-hover:bg-primary-cyan group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-cyan group-hover:text-white font-bold text-lg">02</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step2_name" class="font-bold text-gray-900 mb-1">설계 및 견적</h4>
+              <p data-i18n="step2_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">시스템 설계</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col items-center group animate-hidden" style="transition-delay: 300ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-blue shadow-lg group-hover:bg-primary-blue group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-blue group-hover:text-white font-bold text-lg">03</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step3_name" class="font-bold text-gray-900 mb-1">계약</h4>
+              <p data-i18n="step3_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">최종 사양 확정</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex flex-col items-center group animate-hidden md:mt-12" style="transition-delay: 400ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-cyan shadow-lg group-hover:bg-primary-cyan group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-cyan group-hover:text-white font-bold text-lg">04</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step4_name" class="font-bold text-gray-900 mb-1">제작</h4>
+              <p data-i18n="step4_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">HW & SW 개발</p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="flex flex-col items-center group animate-hidden" style="transition-delay: 500ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-blue shadow-lg group-hover:bg-primary-blue group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-blue group-hover:text-white font-bold text-lg">05</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step5_name" class="font-bold text-gray-900 mb-1">설치</h4>
+              <p data-i18n="step5_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">현장 설치 통합</p>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="flex flex-col items-center group animate-hidden md:mt-12" style="transition-delay: 600ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-white rounded-full flex items-center justify-center border-2 border-primary-cyan shadow-lg group-hover:bg-primary-cyan group-hover:scale-110 transition-all duration-300 relative z-20">
+              <span class="text-primary-cyan group-hover:text-white font-bold text-lg">06</span>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step6_name" class="font-bold text-gray-900 mb-1">시운전</h4>
+              <p data-i18n="step6_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">성능 검증 튜닝</p>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="flex flex-col items-center group animate-hidden" style="transition-delay: 700ms;">
+            <div class="w-16 h-16 md:w-20 md:h-20 bg-gray-900 rounded-full flex items-center justify-center border-2 border-gray-900 shadow-2xl group-hover:scale-110 transition-all duration-300 relative z-20">
+              <i data-lucide="check-circle" class="w-8 h-8 md:w-10 md:h-10 text-white"></i>
+            </div>
+            <div class="mt-6 text-center">
+              <h4 data-i18n="step7_name" class="font-bold text-gray-900 mb-1">시스템 구축</h4>
+              <p data-i18n="step7_desc" class="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">교육 및 안정화</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Metrics Section -->
+  <section class="py-24 px-6 bg-white border-t border-gray-100">
+    <div class="max-w-6xl mx-auto py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center items-center">
+        <!-- Metric 1 -->
+        <div class="space-y-4 animate-hidden">
+          <span data-i18n="impact1_label" class="text-xs font-bold text-gray-400 uppercase tracking-[.4em]">생산성</span>
+          <h2 data-i18n="impact1_val" class="font-orbitron font-bold text-4xl md:text-6xl text-primary-blue">50% 증가</h2>
+          <p data-i18n="impact1_desc" class="text-xs text-gray-400 font-medium">로봇 도입 전 동기 공정 대비</p>
+        </div>
+        
+        <!-- Vertical Divider -->
+        <div class="hidden md:block h-24 w-px bg-gray-100 mx-auto"></div>
+
+        <!-- Metric 2 -->
+        <div class="space-y-4 animate-hidden" style="transition-delay: 200ms;">
+          <span data-i18n="impact2_label" class="text-xs font-bold text-gray-400 uppercase tracking-[.4em]">불량률</span>
+          <h2 data-i18n="impact2_val" class="font-orbitron font-bold text-4xl md:text-6xl text-primary-cyan">70% 감소</h2>
+          <p data-i18n="impact2_desc" class="text-xs text-gray-400 font-medium">비전 정밀 판독 시스템 적용</p>
+        </div>
+
+        <!-- Vertical Divider -->
+        <div class="hidden md:block h-24 w-px bg-gray-100 mx-auto"></div>
+
+        <!-- Metric 3 -->
+        <div class="space-y-4 animate-hidden" style="transition-delay: 400ms;">
+          <span data-i18n="impact3_label" class="text-xs font-bold text-gray-400 uppercase tracking-[.4em]">운영 원가</span>
+          <h2 data-i18n="impact3_val" class="font-orbitron font-bold text-4xl md:text-6xl text-gray-900">52% 절감</h2>
+          <p data-i18n="impact3_desc" class="text-xs text-gray-400 font-medium">인건비 및 에너지 소모 최적화</p>
+        </div>
+      </div>
+      
+      <div class="mt-16 text-center">
+        <p class="text-[10px] text-gray-300 uppercase tracking-widest font-bold">출처 : 한국로봇산업진흥원 로봇활용 제조혁신 지원사업 사례집</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- News / Media Section -->
+  <section id="news" class="relative z-10 py-24 px-6 bg-gray-50 border-t border-gray-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 animate-hidden">
+        <h2 data-i18n="news_title" class="font-orbitron text-3xl md:text-5xl font-bold inline-block relative text-gray-900">
+          MEDIA & PRESS
+          <span class="absolute -bottom-4 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-primary-cyan shadow-sm"></span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- News Card 1 -->
+        <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl animate-hidden bg-white" style="transition-delay: 100ms;">
+          <div class="flex justify-between items-start mb-6">
+            <span data-i18n="news1_date" class="text-xs font-bold text-primary-blue tracking-widest">2026. 05. 24</span>
+            <div class="bg-primary-blue/10 p-2 rounded-lg">
+              <i data-lucide="newspaper" class="w-5 h-5 text-primary-blue"></i>
+            </div>
+          </div>
+          <span data-i18n="news1_source" class="text-xs font-bold text-gray-400 uppercase mb-2 block tracking-tight">Tech Korea Weekly</span>
+          <h3 data-i18n="news1_headline" class="font-bold text-xl text-gray-900 leading-tight mb-6 group-hover:text-primary-blue transition-colors">로보엔그(ROBO.ENG), '피지컬 AI' 기반 건설 자동화 솔루션 발표</h3>
+          <a href="javascript:void(0)" onclick="openNewsModal('news1')" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 group-hover:text-primary-blue transition-colors">
+            <span data-i18n="read_more">기사 전체보기</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- News Card 2 -->
+        <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl animate-hidden bg-white" style="transition-delay: 200ms;">
+          <div class="flex justify-between items-start mb-6">
+            <span data-i18n="news2_date" class="text-xs font-bold text-primary-cyan tracking-widest">2026. 04. 12</span>
+            <div class="bg-primary-cyan/10 p-2 rounded-lg">
+              <i data-lucide="award" class="w-5 h-5 text-primary-cyan"></i>
+            </div>
+          </div>
+          <span data-i18n="news2_source" class="text-xs font-bold text-gray-400 uppercase mb-2 block tracking-tight">Robotics World</span>
+          <h3 data-i18n="news2_headline" class="font-bold text-xl text-gray-900 leading-tight mb-6 group-hover:text-primary-cyan transition-colors">2026 올해의 로봇 엔지니어링 혁신 부문 수상</h3>
+          <a href="javascript:void(0)" onclick="openNewsModal('news2')" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 group-hover:text-primary-cyan transition-colors">
+            <span data-i18n="read_more">기사 전체보기</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- News Card 3 -->
+        <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group hover:shadow-xl animate-hidden bg-white" style="transition-delay: 300ms;">
+          <div class="flex justify-between items-start mb-6">
+            <span data-i18n="news3_date" class="text-xs font-bold text-primary-blue tracking-widest">2026. 03. 05</span>
+            <div class="bg-primary-blue/10 p-2 rounded-lg">
+              <i data-lucide="trending-up" class="w-5 h-5 text-primary-blue"></i>
+            </div>
+          </div>
+          <span data-i18n="news3_source" class="text-xs font-bold text-gray-400 uppercase mb-2 block tracking-tight">Economy Daily</span>
+          <h3 data-i18n="news3_headline" class="font-bold text-xl text-gray-900 leading-tight mb-6 group-hover:text-primary-blue transition-colors">물류 로봇의 미래, 김동건 엔지니어의 AMR 기술 주목</h3>
+          <a href="javascript:void(0)" onclick="openNewsModal('news3')" class="inline-flex items-center gap-2 text-sm font-bold text-gray-400 group-hover:text-primary-blue transition-colors">
+            <span data-i18n="read_more">기사 전체보기</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative z-10 py-24 px-6 border-t border-gray-200 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-16 justify-between animate-hidden">
+        
+        <!-- Left Info -->
+        <div class="lg:w-1/2 space-y-8">
+          <div class="border-l-4 border-primary-blue pl-4">
+            <h2 data-i18n="contact_title" class="font-bold text-2xl md:text-3xl text-gray-900">Direct Inquiry: 이메일 문의</h2>
+          </div>
+          <p data-i18n="contact_desc" class="text-gray-600 text-sm md:text-base leading-relaxed">
+            궁금하신 점이나 제안사항이 있으시면 아래 양식을 통해 직접 메일을 보내주세요.
+          </p>
+
+          <div class="space-y-4 pt-4 text-gray-600 font-medium">
+            <div class="flex">
+              <span data-i18n="dept_label" class="font-bold w-32 text-gray-900">Department:</span>
+              <span data-i18n="dept">로봇자동화공학부</span>
+            </div>
+            <div class="flex">
+              <span class="font-bold w-32 text-gray-900">Tel:</span>
+              <span>010-1234-5678</span>
+            </div>
+            <div class="flex">
+              <span class="font-bold w-32 text-gray-900">e-mail:</span>
+              <span>kimdg0417@dongyang.ac.kr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="lg:w-1/2">
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-8 shadow-sm">
+            <form 
+              action="mailto:kimdg0417@dongyang.ac.kr"
+              method="POST"
+              enctype="text/plain"
+              class="space-y-6"
+            >
+              <div class="space-y-2">
+                <label data-i18n="board_form_name" class="block text-sm font-bold text-gray-700">이름 / 소속</label>
+                <input type="text" data-i18n="form_name_ph" name="이름 및 소속" required placeholder="성함을 입력해 주세요" class="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/20 transition-all shadow-sm" />
+              </div>
+              
+              <div class="space-y-2">
+                <label data-i18n="board_form_contact" class="block text-sm font-bold text-gray-700">연락처 / 이메일</label>
+                <input type="text" data-i18n="form_contact_ph" name="연락처" required placeholder="답변받으실 연락처를 입력해 주세요" class="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/20 transition-all shadow-sm" />
+              </div>
+
+              <div class="space-y-2">
+                <label data-i18n="board_form_msg" class="block text-sm font-bold text-gray-700">문의 내용</label>
+                <textarea name="문의 내용" data-i18n="form_msg_ph" required placeholder="문의하실 내용을 입력해 주세요" rows="5" class="w-full bg-white border border-gray-300 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/20 transition-all shadow-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" data-i18n="form_submit" class="w-full bg-primary-blue hover:bg-blue-700 text-white font-bold py-4 rounded-lg transition-colors duration-300 shadow-md">
+                질문 보내기 (이메일 앱 열기)
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-8 text-center text-gray-500 text-sm border-t border-gray-200 bg-gray-50">
+    <p data-i18n="footer">Copyright © Robotics Software Engineer. System Operational.</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-8 right-8 bg-primary-blue text-white p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50 hover:bg-blue-700 hover:-translate-y-1">
+    <i data-lucide="arrow-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Image Zoom Modal -->
+  <div id="image-zoom-modal" onclick="closeZoom()" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 p-4 md:p-12 cursor-zoom-out">
+    <button class="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+      <i data-lucide="x" class="w-10 h-10"></i>
+    </button>
+    <img id="zoomed-image" src="" alt="Zoomed View" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transform scale-95 transition-transform duration-300" />
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[150] flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 p-4">
+    <div id="project-modal-content" class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col md:flex-row">
+      <!-- Modal Image -->
+      <div class="md:w-1/2 bg-gray-50 flex items-center justify-center p-6 relative group border-r border-gray-100">
+        <img id="modal-img" src="" alt="Project Image" class="max-w-full max-h-[400px] object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-700" />
+      </div>
+      
+      <!-- Modal Info -->
+      <div class="md:w-1/2 p-8 md:p-12 overflow-y-auto bg-white flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-start mb-6">
+            <h2 id="modal-proj-title" class="font-orbitron font-bold text-3xl text-gray-900 leading-tight">
+              <!-- Injected by JS -->
+            </h2>
+            <button onclick="closeProjectModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors flex-shrink-0">
+              <i data-lucide="x" class="w-6 h-6 text-gray-400"></i>
+            </button>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="p-4 bg-gray-50 rounded-2xl border border-gray-100">
+              <label data-i18n="category_label" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 block">카테고리</label>
+              <p id="modal-proj-category" class="text-gray-900 font-bold text-sm"></p>
+            </div>
+            
+            <div class="p-4 bg-primary-blue/5 rounded-2xl border border-primary-blue/10">
+              <label data-i18n="price_label" class="text-[10px] font-bold text-primary-blue/60 uppercase tracking-wider mb-1 block">구매 가격</label>
+              <p id="modal-proj-price" class="text-primary-blue font-bold text-sm"></p>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <label data-i18n="specs_label" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 block">주요 사양</label>
+            <p id="modal-proj-specs" class="text-gray-700 text-sm leading-relaxed pb-4 border-b border-gray-100 mb-4"></p>
+            <p id="modal-proj-desc" class="text-gray-600 text-sm leading-relaxed mb-6"></p>
+            
+            <!-- Dynamic Options Section -->
+            <div id="options-container" class="space-y-3 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+              <label data-i18n="options_label" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-3 block">추가 선택 옵션</label>
+              <div id="modal-options-list" class="space-y-3">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Price Section -->
+          <div class="mb-8 p-6 bg-primary-blue rounded-2xl shadow-xl shadow-primary-blue/20">
+            <label data-i18n="total_price_label" class="text-[10px] font-bold text-white/60 uppercase tracking-wider mb-1 block">총 구매 예상 가격</label>
+            <p id="modal-total-price" class="text-3xl font-bold text-white font-orbitron">₩ 0</p>
+          </div>
+        </div>
+
+        <button onclick="closeProjectModal()" data-i18n="close_modal" class="w-full bg-gray-900 text-white font-bold py-4 rounded-xl hover:bg-primary-blue transition-all duration-300 shadow-xl shadow-gray-900/10 active:scale-95">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Detail Modal -->
+  <div id="news-modal" class="fixed inset-0 z-[150] flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 p-4">
+    <div id="news-modal-content" class="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col">
+      <div class="p-8 md:p-10 overflow-y-auto">
+        <div class="flex justify-between items-start mb-8">
+          <div>
+            <span id="news-modal-date" class="text-xs font-bold text-primary-cyan tracking-widest block mb-1"></span>
+            <span id="news-modal-source" class="text-[10px] font-bold text-gray-400 uppercase tracking-widest"></span>
+          </div>
+          <button onclick="closeNewsModal()" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+            <i data-lucide="x" class="w-6 h-6 text-gray-400"></i>
+          </button>
+        </div>
+        
+        <h2 id="news-modal-headline" class="font-orbitron font-bold text-2xl md:text-3xl text-gray-900 leading-tight mb-10">
+          <!-- Injected by JS -->
+        </h2>
+        
+        <div class="h-px bg-gray-100 mb-10"></div>
+        
+        <div id="news-modal-body" class="text-gray-600 text-base md:text-lg leading-relaxed space-y-6">
+          <!-- Injected by JS -->
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-gray-100">
+          <p class="text-xs text-gray-400 italic">© 2026 ROBO.ENG PRESS ARCHIVE. ALL RIGHTS RESERVED.</p>
+        </div>
+      </div>
+      <button onclick="closeNewsModal()" data-i18n="close_news" class="w-full bg-gray-900 text-white font-bold py-6 hover:bg-primary-blue transition-colors">
+        닫기
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function zoomImage(src) {
+      const modal = document.getElementById('image-zoom-modal');
+      const img = document.getElementById('zoomed-image');
+      img.src = src;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      img.classList.remove('scale-95');
+      img.classList.add('scale-100');
+    }
+
+    function closeZoom() {
+      const modal = document.getElementById('image-zoom-modal');
+      const img = document.getElementById('zoomed-image');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      img.classList.remove('scale-100');
+      img.classList.add('scale-95');
+    }
+
+    let currentBasePrice = 0;
+    let currentProjKey = '';
+
+    function openProjectModal(projKey) {
+      const lang = localStorage.getItem('prefer_lang') || 'ko';
+      currentProjKey = projKey;
+      const title = translations[lang] ? translations[lang][projKey + '_name'] : '';
+      const desc = translations[lang] ? translations[lang][projKey + '_detail'] : '';
+      const priceText = translations[lang] ? translations[lang][projKey + '_price'] : '0';
+      const category = translations[lang] ? translations[lang][projKey + '_category'] : '';
+      const specs = translations[lang] ? translations[lang][projKey + '_specs'] : '';
+      
+      // Parse base price
+      currentBasePrice = parseInt(priceText.replace(/[^0-9]/g, '')) || 0;
+
+      const imgMap = {
+        'proj1': 'Delivery.png',
+        'proj2': 'arms.png'
+      };
+
+      document.getElementById('modal-img').src = imgMap[projKey];
+      document.getElementById('modal-proj-title').innerText = title;
+      document.getElementById('modal-proj-desc').innerText = desc;
+      document.getElementById('modal-proj-price').innerText = priceText;
+      document.getElementById('modal-proj-category').innerText = category;
+      document.getElementById('modal-proj-specs').innerText = specs;
+      
+      // Render Options
+      const optionsList = document.getElementById('modal-options-list');
+      optionsList.innerHTML = '';
+      
+      for(let i=1; i<=3; i++) {
+        const optName = translations[lang][projKey + '_opt' + i + '_name'];
+        const optPrice = translations[lang][projKey + '_opt' + i + '_price'];
+        
+        if(optName) {
+          const div = document.createElement('div');
+          div.className = 'flex items-center justify-between p-3 bg-white rounded-xl border border-gray-100 hover:border-primary-blue cursor-pointer transition-all active:scale-[0.98]';
+          div.innerHTML = `
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="opt-${i}" class="w-5 h-5 rounded border-gray-300 text-primary-blue focus:ring-primary-blue cursor-pointer" onchange="calculateTotalPrice()">
+              <label for="opt-${i}" class="text-sm font-bold text-gray-700 cursor-pointer">${optName}</label>
+            </div>
+            <span class="text-xs font-bold text-primary-blue">+ ${optPrice.toLocaleString()}</span>
+          `;
+          optionsList.appendChild(div);
+        }
+      }
+
+      calculateTotalPrice();
+      
+      if(typeof lucide !== 'undefined') lucide.createIcons();
+      
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('project-modal-content');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+      content.classList.remove('scale-95');
+      content.classList.add('scale-100');
+    }
+
+    function calculateTotalPrice() {
+      const checkboxes = document.querySelectorAll('#modal-options-list input[type="checkbox"]');
+      let additional = 0;
+      
+      checkboxes.forEach((cb, idx) => {
+        if(cb.checked) {
+          const price = translations['ko'][currentProjKey + '_opt' + (idx+1) + '_price'] || 0;
+          additional += price;
+        }
+      });
+      
+      const total = currentBasePrice + additional;
+      const lang = localStorage.getItem('prefer_lang') || 'ko';
+      const symbol = (lang === 'ko') ? '₩ ' : (lang === 'en' ? '$ ' : (lang === 'ja' ? '¥ ' : '¥ '));
+      
+      document.getElementById('modal-total-price').innerText = symbol + total.toLocaleString();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      const content = document.getElementById('project-modal-content');
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      content.classList.remove('scale-100');
+      content.classList.add('scale-95');
+    }
+
+    function openNewsModal(newsKey) {
+      const lang = localStorage.getItem('prefer_lang') || 'ko';
+      const headline = translations[lang] ? translations[lang][newsKey + '_headline'] : '';
+      const body = translations[lang] ? translations[lang][newsKey + '_body'] : '';
+      const date = translations[lang] ? translations[lang][newsKey + '_date'] : '';
+      const source = translations[lang] ? translations[lang][newsKey + '_source'] : '';
+      
+      document.getElementById('news-modal-headline').innerText = headline;
+      document.getElementById('news-modal-body').innerText = body;
+      document.getElementById('news-modal-date').innerText = date;
+      document.getElementById('news-modal-source').innerText = source;
+      
+      if(typeof lucide !== 'undefined') lucide.createIcons();
+      
+      const modal = document.getElementById('news-modal');
+      const content = document.getElementById('news-modal-content');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100');
+      content.classList.remove('scale-95');
+      content.classList.add('scale-100');
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('news-modal');
+      const content = document.getElementById('news-modal-content');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100');
+      content.classList.add('scale-95');
+      content.classList.remove('scale-100');
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollToTopBtn');
+      if (window.scrollY > 300) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    // Scroll Animations Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.animate-hidden').forEach(el => observer.observe(el));
+
+    // Chart 1: Bar Chart (Distance)
+    const ctx1 = document.getElementById('distanceChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['2023', '2024', '2025', '2026'],
+        datasets: [{
+          label: 'Performance (km)',
+          data: [120, 380, 950, 2100],
+          backgroundColor: '#2563EB',
+          borderRadius: 8
+        }]
+      },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    // Chart 2: Line Chart (Latency)
+    const ctx2 = document.getElementById('latencyChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: ['v1.0', 'v1.5', 'v2.0', 'v2.5', 'v3.0'],
+        datasets: [{
+          label: 'Latency (ms)',
+          data: [150, 95, 60, 35, 18],
+          borderColor: '#0891B2',
+          backgroundColor: 'rgba(8, 145, 178, 0.1)',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const isHidden = menu.classList.contains('hidden');
+      
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.setAttribute('data-lucide', 'x');
+      } else {
+        menu.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

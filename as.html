@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A/S Support | Robotics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --primary-blue: #2563EB; --primary-cyan: #0891B2; }
+    body { font-family: 'Inter', sans-serif; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="font-orbitron font-black text-xl tracking-tighter flex items-center gap-2">
+        <span class="text-primary-blue">ROBO</span><span class="text-gray-900">.ENG</span>
+      </a>
+      <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-gray-500">
+        <a href="index.html" class="hover:text-primary-blue transition-colors">Home</a>
+        <a href="edu.html" data-i18n="nav_edu" class="hover:text-primary-blue transition-colors">Education</a>
+        <a href="as.html" data-i18n="nav_as" class="text-primary-blue">A/S Support</a>
+        <a href="board.html" data-i18n="nav_board" class="hover:text-primary-blue transition-colors">Board</a>
+      </div>
+      <select onchange="setLang(this.value)" class="lang-select bg-gray-50 border border-gray-200 text-gray-900 text-xs font-bold rounded-lg px-2 py-1 focus:outline-none">
+        <option value="ko">KO</option>
+        <option value="en">EN</option>
+        <option value="ja">JA</option>
+        <option value="zh">ZH</option>
+      </select>
+    </div>
+  </nav>
+
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 data-i18n="as_title" class="font-orbitron font-bold text-3xl md:text-5xl mb-4">A/S 문의 및 기술 지원</h1>
+        <p data-i18n="as_subtitle" class="text-gray-600">고객님의 문제를 신속하게 해결해 드립니다.</p>
+      </div>
+
+      <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-gray-100">
+        <form onsubmit="submitAS(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label data-i18n="as_form_name" class="block text-sm font-bold text-gray-700">고객명</label>
+              <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20">
+            </div>
+            <div class="space-y-2">
+              <label data-i18n="as_form_company" class="block text-sm font-bold text-gray-700">회사명</label>
+              <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label data-i18n="as_form_contact" class="block text-sm font-bold text-gray-700">연락처</label>
+              <input type="tel" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20">
+            </div>
+            <div class="space-y-2">
+              <label data-i18n="as_form_email" class="block text-sm font-bold text-gray-700">이메일</label>
+              <input type="email" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label data-i18n="as_form_model" class="block text-sm font-bold text-gray-700">제품명 및 모델명</label>
+            <select class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20">
+              <option value="amr">Autonomous Delivery AMR</option>
+              <option value="arm">6-DoF Robotic Arm</option>
+              <option value="other">기타 장비</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label data-i18n="as_form_symptom" class="block text-sm font-bold text-gray-700">고장 증상 상세</label>
+            <textarea required rows="5" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-blue/20 resize-none"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label data-i18n="as_form_file" class="block text-sm font-bold text-gray-700">사진/파일 첨부</label>
+            <div class="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center hover:border-primary-blue transition-colors cursor-pointer relative" onclick="document.getElementById('as-file').click()">
+              <input type="file" id="as-file" class="hidden" onchange="updateFileName(this)">
+              <div id="upload-placeholder">
+                <i data-lucide="upload-cloud" class="w-10 h-10 text-gray-300 mx-auto mb-4"></i>
+                <p class="text-sm text-gray-400">클릭하거나 파일을 여기로 드래그하세요.</p>
+              </div>
+              <div id="file-info" class="hidden flex items-center justify-center gap-2 text-primary-blue font-bold">
+                <i data-lucide="file-check" class="w-6 h-6"></i>
+                <span id="file-name"></span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" data-i18n="as_form_submit" class="w-full bg-primary-blue text-white font-bold py-5 rounded-2xl shadow-xl shadow-primary-blue/20 hover:bg-blue-700 transition-all active:scale-[0.98]">
+            A/S 접수하기
+          </button>
+        </form>
+      </div>
+
+      <div id="success-msg" class="hidden mt-8 p-6 bg-green-50 border border-green-200 rounded-2xl flex items-center gap-4 text-green-700">
+        <i data-lucide="check-circle" class="w-6 h-6"></i>
+        <p data-i18n="as_success" class="font-bold">문의가 정상적으로 접수되었습니다. 담당자가 곧 연락드리겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-gray-400 text-sm">
+    <p>© 2026 Robotics Engineering Portfolio. All rights reserved.</p>
+  </footer>
+
+  <script src="lang.js"></script>
+  <script>
+    lucide.createIcons();
+    function submitAS(e) {
+      e.preventDefault();
+      document.getElementById('success-msg').classList.remove('hidden');
+      e.target.style.display = 'none';
+      window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+    }
+    function updateFileName(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('file-info').classList.remove('hidden');
+        document.getElementById('file-name').innerText = input.files[0].name;
+        lucide.createIcons();
+      }
+    }
+  </script>
+</body>
+</html>
